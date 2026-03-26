@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>OS Virtual Lab - Producer Consumer</title>
+    <style>
+    body{
+        font-family: Arial;
+        font-size: 18px;
+        background:#e0eafa;
+        margin:0;
+    }
+
+    header{
+        background:#2c5a87;
+        color:white;
+        padding:20px;
+        text-align:center;
+    }
+
+    .container{
+        width:80%;
+        margin:auto;
+        height:830px;
+        background:rgb(224, 243, 255);
+        padding:20px;
+        margin-top:20px;
+        border-radius:10px;
+        box-shadow:0px 0px 10px rgb(97, 174, 240);
+    }
+
+    input{
+        padding:6px;
+        margin:5px;
+        width:60px;
+    }
+
+    button{
+        padding:10px 20px;
+        background:#2780ba;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#2980b9;
+    }
+
+    #output{
+        background:#ffffff;
+        padding:10px;
+        margin-top:10px;
+        height:250px;
+        overflow:auto;
+        border-radius:5px;
+    }
+
+    footer{
+        background:#2c3e50;
+        color:white;
+        text-align:center;
+        padding:15px;
+        margin-top:20px;
+        border-radius:0 0 10px 10px;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        font-size: 14px;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <header>
+        <h1>Operating System Virtual Lab</h1>
+        <h2>Producer – Consumer Simulation</h2>
+    </header>
+
+    <div class="container">
+        <p>
+            The Producer–Consumer problem is a classical example of a synchronization problem in operating systems. It demonstrates how multiple threads or processes share a common resource (a buffer) without conflicts.
+            <ul>
+                <li>Producers: Threads that generate data (items) and place them into a shared buffer.
+                <li>Consumers: Threads that remove and process data from the buffer.
+                <li>Shared Buffer: A storage area with a fixed size, which both producers and consumers access.
+                <li>Synchronization: Required to avoid:
+                <li>Buffer overflow – when producers try to add items to a full buffer.
+                <li>Buffer underflow – when consumers try to remove items from an empty buffer.
+                <li>Mutex (Mutual Exclusion) – ensures that only one thread accesses the buffer at a time.
+                <li>Semaphores – used to signal and control the number of items in the buffer (full and empty).
+            </ul>
+        </p>
+
+        <h2>Simulation</h2>
+
+        <label>Producers (1-10):</label>
+        <input type="number" id="producers" min="1" max="10" value="1">
+
+        <br><br>
+
+        <label>Consumers (1-10):</label>
+        <input type="number" id="consumers" min="1" max="10" value="1">
+
+        <br><br>
+
+        <button onclick="runSimulation()">Run Simulation</button>
+
+        <h2>Output</h2>
+        <div id="output"></div>
+
+    </div>
+
+    <footer>
+            © 2026 OS Virtual Lab | Designed by Himanshi Dalal and Anushka Shukla | All Rights Reserved
+    </footer>
+
+    <script>
+
+    function runSimulation(){
+
+        let producers = parseInt(document.getElementById("producers").value);
+        let consumers = parseInt(document.getElementById("consumers").value);
+
+        let output = document.getElementById("output");
+        output.innerHTML="";
+
+        if(producers<1 || producers>10 || consumers<1 || consumers>10){
+            output.innerHTML="Threads must be between 1 and 10.";
+            return;
+        }
+
+        let buffer = [];
+        let bufferSize = 5;
+
+        let start = performance.now();
+
+        for(let i=1;i<=producers;i++){
+
+            let item = Math.floor(Math.random()*100);
+
+            if(buffer.length < bufferSize){
+                buffer.push(item);
+                output.innerHTML += "Producer "+i+" produced item "+item+"<br>";
+            }else{
+                output.innerHTML += "Producer "+i+" waiting (Buffer Full)<br>";
+            }
+        }
+
+        output.innerHTML += "<br>";
+
+        for(let i=1;i<=consumers;i++){
+            if(buffer.length>0){
+                let item = buffer.shift();
+                output.innerHTML += "Consumer "+i+" consumed item "+item+"<br>";
+            }else{
+                output.innerHTML += "Consumer "+i+" waiting (Buffer Empty)<br>";
+            }   
+        }
+
+        let end = performance.now();
+        let time = ((end-start)/1000).toFixed(5);
+        output.innerHTML += "<br><b>Execution Time: "+time+" seconds</b>";
+        }
+
+    </script>
+    </body>
+</html>
